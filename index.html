@@ -4,6 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="format-detection" content="telephone=no,email=no,address=no">
 <title>超级玛莉 - SUPER PIXEL BROS.</title>
 <script>
 window.onerror = function (msg, src, line, col) {
@@ -16,20 +18,22 @@ window.DEBUG_TRACE = location.search.indexOf('debug') >= 0;
 <body>
 <div id="wrap">
   <canvas id="game" width="512" height="288"></canvas>
-  <!-- 触屏虚拟按键（仅触屏设备显示） -->
+  <!-- 触屏虚拟按键（仅触屏设备显示；字形成 CSS 伪元素绘制，DOM 无文本，避免长按触发搜索/翻译） -->
   <div id="touch-ui">
     <div id="dpad">
-      <div class="tbtn" id="t-left"  data-key="left">◀</div>
-      <div class="tbtn" id="t-right" data-key="right">▶</div>
-      <div class="tbtn" id="t-down"  data-key="down">▼</div>
+      <div class="tbtn" id="t-left"  data-key="left"></div>
+      <div class="tbtn" id="t-right" data-key="right"></div>
+      <div class="tbtn" id="t-down"  data-key="down"></div>
     </div>
     <div id="abtns">
-      <div class="tbtn round" id="t-b" data-key="fire">B</div>
-      <div class="tbtn round" id="t-a" data-key="jump">A</div>
+      <div class="tbtn round" id="t-b" data-key="fire"></div>
+      <div class="tbtn round" id="t-a" data-key="jump"></div>
     </div>
   </div>
-  <div id="pause-btn" title="暂停">❚❚</div>
+  <div id="fs-btn" title="全屏"></div>
+  <div id="pause-btn" title="暂停"></div>
   <div id="rotate-hint">📱 横屏游玩体验更佳</div>
+  <div id="toast"></div>
 </div>
 <script src="js/config.js"></script>
 <script src="js/audio.js"></script>

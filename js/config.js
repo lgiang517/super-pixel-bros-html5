@@ -72,6 +72,12 @@ G.THEMES = {
     hill:'#d8e6f5', hill2:'#ffffff', cloud:'#ffffff', accent:'#7cf2ff',
     dark:false
   },
+  volcano: {
+    sky1:'#2a1014', sky2:'#642820', ground:'#7a4030', groundTop:'#c86a30',
+    groundTop2:'#ffb060', brick:'#a04828', stone:'#6a5a58', dirt:'#502818',
+    hill:'#38181c', hill2:'#4c2020', cloud:'#5a3028', accent:'#ff9a3c',
+    dark:true
+  },
   castle: {
     sky1:'#1a1220', sky2:'#3a1c28', ground:'#5c5c68', groundTop:'#787888',
     groundTop2:'#9494a4', brick:'#7c4038', stone:'#6a6a76', dirt:'#3c3c48',
@@ -84,12 +90,24 @@ G.THEMES = {
 G.LEVEL_LIST = [
   { id:'1-1', theme:'overworld',  name:'绿色草原' },
   { id:'1-2', theme:'overworld',  name:'草原山丘' },
+  { id:'1-3', theme:'overworld',  name:'蘑菇森林' },
+  { id:'1-4', theme:'overworld',  name:'湖畔小径' },
   { id:'2-1', theme:'underground',name:'地下洞穴' },
   { id:'2-2', theme:'underground',name:'地下深井' },
+  { id:'2-3', theme:'underground',name:'幽暗矿坑' },
+  { id:'2-4', theme:'underground',name:'水晶地窟' },
   { id:'3-1', theme:'snow',       name:'雪花雪原' },
   { id:'3-2', theme:'snow',       name:'冰川峭壁' },
+  { id:'3-3', theme:'snow',       name:'暴风雪峰' },
+  { id:'3-4', theme:'snow',       name:'冰封捷径' },
   { id:'4-1', theme:'castle',     name:'城堡外围' },
-  { id:'4-2', theme:'castle',     name:'魔王城堡' }
+  { id:'4-2', theme:'castle',     name:'城堡回廊' },
+  { id:'4-3', theme:'castle',     name:'高塔哨所' },
+  { id:'4-4', theme:'castle',     name:'城堡桥楼' },
+  { id:'5-1', theme:'volcano',    name:'熔岩山脚' },
+  { id:'5-2', theme:'volcano',    name:'火山通道' },
+  { id:'5-3', theme:'volcano',    name:'灰烬高桥' },
+  { id:'5-4', theme:'volcano',    name:'魔王要塞' }
 ];
 
 G.clamp = function (v, a, b) { return v < a ? a : (v > b ? b : v); };

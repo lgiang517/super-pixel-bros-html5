@@ -17,7 +17,7 @@ G.App = (function () {
   let finalStats = null;
   let helpFrom = 'title';
 
-  const THEME_SONG = { overworld: 'overworld', snow: 'overworld', underground: 'underground', castle: 'castle' };
+  const THEME_SONG = { overworld: 'overworld', snow: 'overworld', underground: 'underground', castle: 'castle', volcano: 'castle' };
 
   /* ---------- 运行数据 ---------- */
   function newGame() {
@@ -114,7 +114,7 @@ G.App = (function () {
       }
       case 'select': {
         if (P.back) { setState('title'); break; }
-        const cols = 3, n = G.LEVEL_LIST.length;
+        const cols = 4, n = G.LEVEL_LIST.length;
         let moved = false;
         if (P.left && selectIdx % cols > 0) { selectIdx--; moved = true; }
         if (P.right && selectIdx % cols < cols - 1 && selectIdx + 1 < n) { selectIdx++; moved = true; }
@@ -355,9 +355,62 @@ G.App = (function () {
     G.Save.load();
     G.Audio.setMute(!G.Save.sound);
     G.Input.bindTouch();
+    bindMobileHelpers();
     resize();
     setState('title');
     requestAnimationFrame(loop);
+  }
+
+  /* ---------- 手机辅助：全屏 / 选择屏蔽 / 轻提示 ---------- */
+  let toastTimer = null;
+  function toast(msg) {
+    const el = document.getElementById('toast');
+    if (!el) return;
+    el.textContent = msg;
+    el.style.display = 'block';
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { el.style.display = 'none'; }, 2800);
+  }
+  function bindMobileHelpers() {
+    const isTouch = ('ontouchstart' in window) || (navigator.maxTouchPoints > 0);
+    /* 全屏按钮（触屏设备显示于右上角，暂停键旁） */
+    const fsBtn = document.getElementById('fs-btn');
+    if (fsBtn) {
+      fsBtn.addEventListener('pointerdown', function (e) {
+        e.preventDefault();
+        G.Audio.unlock();
+        const doc = document, root = doc.documentElement;
+        const active = doc.fullscreenElement || doc.webkitFullscreenElement;
+        if (!active) {
+          const req = root.requestFullscreen || root.webkitRequestFullscreen;
+          if (req) {
+            try {
+              const p = req.call(root);
+              if (p && p.catch) p.catch(function () {
+                toast('此浏览器不支持网页全屏：建议用系统浏览器打开，或"添加到主屏幕"后全屏游玩');
+              });
+            } catch (err) {
+              toast('此浏览器不支持网页全屏：建议用系统浏览器打开，或"添加到主屏幕"后全屏游玩');
+            }
+          } else {
+            toast('此浏览器不支持网页全屏：建议用系统浏览器打开，或"添加到主屏幕"后全屏游玩');
+          }
+        } else {
+          const exit = doc.exitFullscreen || doc.webkitExitFullscreen;
+          if (exit) exit.call(doc);
+        }
+      });
+    }
+    document.addEventListener('fullscreenchange', resize);
+    document.addEventListener('webkitfullscreenchange', resize);
+    if (isTouch) {
+      /* 屏蔽文本选择（微信长按搜一搜/翻译的触发源）与 iOS 双指缩放 */
+      document.addEventListener('selectstart', function (e) { e.preventDefault(); });
+      document.addEventListener('gesturestart', function (e) { e.preventDefault(); });
+      document.addEventListener('contextmenu', function (e) {
+        if (e.target && e.target.closest && e.target.closest('.tbtn, #pause-btn, #fs-btn')) e.preventDefault();
+      });
+    }
   }
   window.addEventListener('load', boot);
 

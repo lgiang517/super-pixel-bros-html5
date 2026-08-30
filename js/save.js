@@ -18,8 +18,8 @@ G.Save = (function () {
       const raw = localStorage.getItem(KEY);
       data = raw ? Object.assign(def(), JSON.parse(raw)) : def();
     } catch (e) { data = def(); }
-    /* 迁移：旧版 6 关存档 → 新版 8 关（老玩家直接解锁新增关） */
-    if (data.unlocked >= 6 && data.unlocked < 8) data.unlocked = 8;
+    /* 迁移：旧版 6/8 关存档 → 新版 20 关（老玩家直接解锁全部） */
+    if (data.unlocked >= 6 && data.unlocked < 20) data.unlocked = 20;
     return data;
   }
   function persist() {

@@ -28,165 +28,173 @@ G.Sprites = (function () {
   }
   function both(img) { return { r: img, l: flipH(img) }; }
 
-  /* ================= 玩家（原创像素小人） ================= */
-  const PAL_N = { R: '#e13018', S: '#ffb47b', B: '#5c3000', O: '#2c58c8', Y: '#ffd800', K: '#1a1a1a', W: '#ffffff' };
-  const PAL_F = { R: '#ffffff', S: '#ffb47b', B: '#5c3000', O: '#e13018', Y: '#ffd800', K: '#1a1a1a', W: '#ffffff' };
-  const PAL_S1 = { R: '#3fae4a', S: '#ffffff', B: '#0a4a1a', O: '#ffd800', Y: '#ff8800', K: '#1a1a1a', W: '#ffffff' };
-  const PAL_S2 = { R: '#ffd800', S: '#ffffff', B: '#a05800', O: '#e13018', Y: '#3fae4a', K: '#1a1a1a', W: '#ffffff' };
+  /* ================= 玩家（高细节像素小人，14px 宽） ================= */
+  const PAL_N = { R: '#e13018', S: '#ffb47b', B: '#5c3000', O: '#2c58c8', Y: '#ffd800', K: '#1a1a1a', W: '#ffffff', H: '#5c3000', s: '#d88a58' };
+  const PAL_F = { R: '#ffffff', S: '#ffb47b', B: '#5c3000', O: '#e13018', Y: '#ffd800', K: '#1a1a1a', W: '#ffffff', H: '#5c3000', s: '#d88a58' };
+  const PAL_S1 = { R: '#3fae4a', S: '#ffffff', B: '#0a4a1a', O: '#ffd800', Y: '#ff8800', K: '#1a1a1a', W: '#ffffff', H: '#0a4a1a', s: '#c0e8d0' };
+  const PAL_S2 = { R: '#ffd800', S: '#ffffff', B: '#a05800', O: '#e13018', Y: '#3fae4a', K: '#1a1a1a', W: '#ffffff', H: '#a05800', s: '#ffe8a0' };
   const STAR_PALS = [PAL_N, PAL_F, PAL_S1, PAL_S2];
 
   const HEAD = [
-    '...RRRRRR...',
-    '..RRRRRRRRR.',
-    '..BBSSSSS...',
-    '..BSSKSSS...',
-    '..BSSSSSSS..',
-    '..SSBBBBB...',
-    '...SSSSSS...'
+    '....RRRRRR....',
+    '...RRRRRRRR...',
+    '..RRRRRRRRRR..',
+    '.RRRRRRRRRRRR.',
+    '..BBBSSSSKS...',
+    '..BSSSSSSKSS..',
+    '..BSSssssSS...',
+    '...SBBBBBBS...',
+    '....SSSSSS....'
   ];
   const S_IDLE = HEAD.concat([
-    '..RRRRRR....',
-    '.OORRRROO...',
-    '.OORRRROO...',
-    '..OOYYOO....',
-    '..OOOOOO....',
-    '..OO..OO....',
-    '..OO..OO....',
-    '..BB..BB....',
-    '.BBB..BBB...'
+    '...RRRRRR.....',
+    '..RROOOORR....',
+    '.WRROYYORRW...',
+    '..OOOOOOOO....',
+    '..OOO..OOO....',
+    '..OOO..OOO....',
+    '..OOO..OOO....',
+    '..HHH..HHH....',
+    '.HHHH..HHHH...'
   ]);
   const S_WALK1 = HEAD.concat([
-    '..RRRRRR....',
-    '.OORRRROO...',
-    '..ORRRRO....',
-    '..OOYYOO....',
-    '..OOOOOO....',
-    '.OO....OO...',
-    '.OO....OO...',
-    '.BB....BB...',
-    'BBB....BBB..'
+    '...RRRRRR.....',
+    '..RROOOORR....',
+    '..ORROYYORR...',
+    '..OOOOOOOO....',
+    '.OOO....OOO...',
+    '.OOO....OOO...',
+    '.OOO....OOO...',
+    '.HHH....HHH...',
+    'HHHH....HHHH..'
   ]);
   const S_WALK2 = HEAD.concat([
-    '..RRRRRR....',
-    '.OORRRROO...',
-    '..ORRRRO....',
-    '..OOYYOO....',
-    '..OOOOOO....',
-    '....OOOO....',
-    '....OOOO....',
-    '....BBBB....',
-    '...BBBBB....'
+    '...RRRRRR.....',
+    '..RROOOORR....',
+    '..ORROYYORR...',
+    '..OOOOOOOO....',
+    '....OOOO......',
+    '....OOOO......',
+    '....OOOO......',
+    '....HHHH......',
+    '...HHHHH......'
   ]);
   const S_JUMP = HEAD.concat([
-    '.RRRRRRRR...',
-    '.OORRRROOSS.',
-    '.OORRRROO...',
-    '..OOYYOO....',
-    '..OOOOOO....',
-    '..OOOOOO....',
-    '.OOO..OOO...',
-    '.BBB..BBB...',
-    '............'
+    '.SS.RRRRRR.SS.',
+    '.RRROOOORRR...',
+    '.WRROYYORRW...',
+    '..OOOOOOOO....',
+    '..OOOOOOOO....',
+    '.OOO....OOO...',
+    '.HHH....HHH...',
+    '.HHH....HHH...',
+    '..............'
   ]);
   const S_SKID = HEAD.concat([
-    '..RRRRRRS...',
-    '.OORRRROSS..',
-    '.OORRRROO...',
-    '..OOYYOO....',
-    '..OOOOOO....',
-    '...OOOO.....',
-    '..OO..OO....',
-    '..BB..BB....',
-    '.BBB..BBB...'
-  ]);
-
-  /* 大形态（12×24） */
-  const B_TORSO = [
-    '..RRRRRR....',
-    '.RRRRRRRR...',
-    '.OORRRROO...',
-    '.OORRRROO...',
-    '.OOYYYYOO...',
-    '..OOOOOO....',
-    '..OOOOOO....',
-    '..OOOOOO....'
-  ];
-  const B_IDLE = HEAD.concat(B_TORSO, [
-    '..OO..OO....',
-    '..OO..OO....',
-    '..OO..OO....',
-    '..OO..OO....',
-    '..OO..OO....',
-    '..OO..OO....',
-    '..BB..BB....',
-    '..BB..BB....',
-    '.BBB..BBB...',
-    '............'
-  ]);
-  const B_WALK1 = HEAD.concat(B_TORSO, [
-    '.OO....OO...',
-    '.OO....OO...',
-    '.OO....OO...',
-    '.OO....OO...',
-    '.OO....OO...',
-    '.OO....OO...',
-    '.BB....BB...',
-    '.BB....BB...',
-    'BBB....BBB..',
-    '............'
-  ]);
-  const B_WALK2 = HEAD.concat(B_TORSO, [
-    '....OOOO....',
-    '....OOOO....',
-    '....OOOO....',
-    '....OOOO....',
-    '....OOOO....',
-    '....OOOO....',
-    '....BBBB....',
-    '....BBBB....',
-    '...BBBBB....',
-    '............'
-  ]);
-  const B_JUMP = HEAD.concat([
-    '.RRRRRRRR...',
-    'RRRRRRRRRRS.',
-    '.OORRRROOSS.',
-    '.OORRRROO...',
-    '.OOYYYYOO...',
-    '..OOOOOO....',
-    '..OOOOOO....',
-    '..OOOOOO....',
-    '..OOOOOO....',
-    '..OOOOOO....',
-    '.OOO..OOO...',
-    '.OOO..OOO...',
-    '.BBB..BBB...',
-    '.BBB..BBB...',
-    '............',
-    '............'
-  ]);
-  const B_CROUCH = HEAD.concat([
-    '.OOOOOOOO...',
-    '.OOYYYYOO...',
-    '..OOOOOO....',
-    '..OOOOOO....',
-    '..OO..OO....',
-    '..OO..OO....',
-    '..BB..BB....',
-    '.BBB..BBB...',
-    '............',
-    '............',
-    '............',
-    '............'
+    '...RRRRRRSS...',
+    '..RROOOORRW...',
+    '.WRROYYORR....',
+    '..OOOOOOOO....',
+    '....OOOO......',
+    '..OOO..OOO....',
+    '..OOO..OOO....',
+    '..HHH..HHH....',
+    '.HHHH..HHHH...'
   ]);
   const S_DEAD = HEAD.concat([
-    '..RRRRRR....',
-    '.OORRRROO...',
-    '..OOYYOO....',
-    '..OOOOOO....',
-    '..OO..OO....',
-    '..BB..BB....',
-    '.BBB..BBB...'
+    '.SS.RRRRRR.SS.',
+    '.RRROOOORRR...',
+    '..OOOOOOOO....',
+    '..OOO..OOO....',
+    '..HHH..HHH....',
+    '..............',
+    '..............',
+    '..............',
+    '..............'
+  ]);
+
+  /* 大形态（14×28） */
+  const B_TORSO = [
+    '...RRRRRR.....',
+    '..RRRRRRRR....',
+    '..RROOOORR....',
+    '.WRROOOORRW...',
+    '.WROOYYOORW...',
+    '..OOOOOOOO....',
+    '..OOOOOOOO....',
+    '..OOOOOOOO....',
+    '..OOOOOOOO....',
+    '..OOOOOOOO....'
+  ];
+  const B_IDLE = HEAD.concat(B_TORSO, [
+    '..OOO..OOO....',
+    '..OOO..OOO....',
+    '..OOO..OOO....',
+    '..OOO..OOO....',
+    '..OOO..OOO....',
+    '..OOO..OOO....',
+    '..HHH..HHH....',
+    '..HHH..HHH....',
+    '.HHHH..HHHH...',
+    '.HHHH..HHHH...'
+  ]);
+  const B_WALK1 = HEAD.concat(B_TORSO, [
+    '.OOO....OOO...',
+    '.OOO....OOO...',
+    '.OOO....OOO...',
+    '.OOO....OOO...',
+    '.OOO....OOO...',
+    '.OOO....OOO...',
+    '.HHH....HHH...',
+    '.HHH....HHH...',
+    'HHHH....HHHH..',
+    '..............'
+  ]);
+  const B_WALK2 = HEAD.concat(B_TORSO, [
+    '....OOOO......',
+    '....OOOO......',
+    '....OOOO......',
+    '....OOOO......',
+    '....OOOO......',
+    '....OOOO......',
+    '....HHHH......',
+    '....HHHH......',
+    '...HHHHH......',
+    '..............'
+  ]);
+  const B_JUMP = HEAD.concat([
+    '.SS.RRRRRR.SS.',
+    '.RRRROOOORRRR.',
+    '.WRROOOORRW...',
+    '..OOOYYOOO....',
+    '..OOOOOOOO....',
+    '..OOOOOOOO....',
+    '..OOOOOOOO....',
+    '..OOOOOOOO....',
+    '..OOO..OOO....',
+    '..OOO..OOO....',
+    '.OOO....OOO...',
+    '.OOO....OOO...',
+    '.HHH....HHH...',
+    '.HHH....HHH...',
+    '..............',
+    '..............',
+    '..............',
+    '..............',
+    '..............'
+  ]);
+  const B_CROUCH = HEAD.concat([
+    '..OOOOOOOO....',
+    '.OOOYYOOO.....',
+    '..OOOOOOOO....',
+    '..OOO..OOO....',
+    '..OOO..OOO....',
+    '..HHH..HHH....',
+    '.HHHH..HHHH...',
+    '..............',
+    '..............',
+    '..............',
+    '..............'
   ]);
 
   function buildPlayerSet() {

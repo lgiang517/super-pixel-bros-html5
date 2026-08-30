@@ -108,7 +108,7 @@ G.UI = (function () {
       hurry ? (Math.floor(Date.now() / 150) % 2 ? '#ff4040' : '#ffffff') : '#ffffff', 1, 'rgba(0,0,0,0.6)');
     /* 生命 */
     G.Sprites.drawText(ctx, 'LIVES', 336, 4, '#ffffff', 1, 'rgba(0,0,0,0.6)');
-    ctx.drawImage(G.Sprites.SPR.player.small[0].idle.r, 336, 10, 9, 12);
+    ctx.drawImage(G.Sprites.SPR.player.small[0].idle.r, 336, 9, 7, 9);
     G.Sprites.drawText(ctx, 'x' + game.lives, 348, 13, '#ffffff', 1, 'rgba(0,0,0,0.6)');
     /* 状态图标 */
     if (world && world.player.fire) {
@@ -209,44 +209,42 @@ G.UI = (function () {
       const sx = (i * 97) % G.VW, sy = (i * 61) % 100;
       ctx.fillRect(sx, sy, 1, 1);
     }
-    ptextC(ctx, 'SELECT WORLD', G.VW / 2, 14, '#ffd800', 2, 'rgba(0,0,0,0.6)');
-    textC(ctx, '选择关卡', G.VW / 2, 36, 12, '#ffffff');
+    ptextC(ctx, 'SELECT WORLD', G.VW / 2, 8, '#ffd800', 2, 'rgba(0,0,0,0.6)');
+    textC(ctx, '选择关卡', G.VW / 2, 28, 12, '#ffffff');
     const cards = G.LEVEL_LIST;
-    const cw = 140, chh = 62, gx = 16, gy = 56, gapX = 14, gapY = 11;
+    const cw = 116, chh = 40, gx = 12, gy = 48, gapX = 8, gapY = 7;
     selectRects = [];
     for (let i = 0; i < cards.length; i++) {
-      const col = i % 3, row = Math.floor(i / 3);
+      const col = i % 4, row = Math.floor(i / 4);
       const x = gx + col * (cw + gapX), y = gy + row * (chh + gapY);
       selectRects.push({ x: x, y: y, w: cw, h: chh, idx: i });
       const unlocked = i < G.Save.unlocked;
       const best = G.Save.bestOf(cards[i].id);
       const isSel = i === sel;
-      /* 卡片 */
       ctx.fillStyle = unlocked ? (isSel ? '#2c58c8' : '#1c2c58') : '#181c28';
       ctx.fillRect(x, y, cw, chh);
       ctx.strokeStyle = isSel ? '#ffd800' : 'rgba(255,255,255,0.25)';
       ctx.lineWidth = isSel ? 2 : 1;
       ctx.strokeRect(x + 1, y + 1, cw - 2, chh - 2);
       if (unlocked) {
-        text(ctx, 'WORLD ' + cards[i].id, x + 10, y + 6, 12, '#ffffff');
-        text(ctx, cards[i].name, x + 10, y + 22, 12, '#aef7ff');
+        text(ctx, cards[i].id + ' ' + cards[i].name, x + 7, y + 4, 10, '#ffffff');
         if (best) {
-          G.Sprites.drawText(ctx, 'HI ' + pad(best.score, 6), x + 10, y + 42, '#ffd800', 1);
-          text(ctx, '金币 ' + (best.coins || 0), x + 72, y + 42, 10, '#9f9');
+          G.Sprites.drawText(ctx, 'HI ' + pad(best.score, 6), x + 7, y + 22, '#ffd800', 1);
+          text(ctx, 'C' + (best.coins || 0), x + 76, y + 22, 9, '#9f9');
         } else {
-          text(ctx, '未挑战', x + 10, y + 42, 11, '#999');
+          text(ctx, '未挑战', x + 7, y + 22, 10, '#999');
         }
       } else {
-        text(ctx, 'WORLD ' + cards[i].id, x + 10, y + 6, 12, '#666');
-        text(ctx, '🔒', x + 56, y + 18, 18, '#666', 'left', false);
-        text(ctx, '通关解锁', x + 44, y + 42, 11, '#666');
+        text(ctx, cards[i].id, x + 7, y + 4, 10, '#666');
+        text(ctx, '🔒', x + 44, y + 14, 14, '#666', 'left', false);
+        text(ctx, '通关解锁', x + 34, y + 24, 9, '#666');
       }
       if (isSel) {
         const blink = Math.floor(Date.now() / 250) % 2 === 0;
-        if (blink) G.Sprites.drawText(ctx, '>', x - 12, y + 26, '#ffd800', 1);
+        if (blink) G.Sprites.drawText(ctx, '>', x - 10, y + 16, '#ffd800', 1);
       }
     }
-    textC(ctx, '方向键 选择 · Z/回车 进入 · Esc 返回', G.VW / 2, G.VH - 14, 10, 'rgba(255,255,255,0.8)');
+    textC(ctx, '方向键 选择 · Z/回车 进入 · Esc 返回', G.VW / 2, G.VH - 12, 10, 'rgba(255,255,255,0.8)');
   }
 
   /* ---------- 关卡过场 ---------- */
