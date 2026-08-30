@@ -2,6 +2,7 @@
 'use strict';
 G.Render = (function () {
   let frame = 0;
+  let scale = 1;              // 像素放大倍数（由 main.resize 按设备像素计算）
 
   /* ---------- 背景 ---------- */
   function drawSky(ctx, theme) {
@@ -196,6 +197,8 @@ G.Render = (function () {
 
   function draw(ctx, world) {
     frame++;
+    ctx.setTransform(scale, 0, 0, scale, 0, 0);
+    ctx.imageSmoothingEnabled = false;
     const theme = world.map.theme;
     drawSky(ctx, theme);
     if (world.map.themeName === 'overworld') hills(ctx, world.cam, theme);
@@ -204,10 +207,25 @@ G.Render = (function () {
     drawFlagCastle(ctx, world);
     drawTiles(ctx, world);
     drawEntities(ctx, world);
+    if (world.map.themeName === 'snow') drawSnow(ctx);
+  }
+  /* 雪花（雪山主题前景飘雪） */
+  function drawSnow(ctx) {
+    ctx.fillStyle = 'rgba(255,255,255,0.9)';
+    for (let i = 0; i < 44; i++) {
+      const speed = 0.9 + (i % 4) * 0.45;
+      const sway = Math.sin((frame + i * 40) * 0.02) * 14;
+      const sx = ((i * 131 + sway) % (G.VW + 8) + (G.VW + 8)) % (G.VW + 8) - 4;
+      const sy = ((i * 89 + frame * speed) % (G.VH + 8) + (G.VH + 8)) % (G.VH + 8) - 4;
+      const s = i % 5 ? 2 : 3;
+      ctx.fillRect(Math.round(sx), Math.round(sy), s, s);
+    }
   }
 
   return {
     draw: draw,
+    setScale: function (k) { scale = k; },
+    get scale() { return scale; },
     prepare: function (world) {
       world.tilesImg = G.Sprites.buildTiles(world.map.theme);
       world.castleImg = G.Sprites.buildCastle(world.map.theme);

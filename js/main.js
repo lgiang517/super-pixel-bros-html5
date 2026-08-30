@@ -17,7 +17,7 @@ G.App = (function () {
   let finalStats = null;
   let helpFrom = 'title';
 
-  const THEME_SONG = { overworld: 'overworld', underground: 'underground', castle: 'castle' };
+  const THEME_SONG = { overworld: 'overworld', snow: 'overworld', underground: 'underground', castle: 'castle' };
 
   /* ---------- 运行数据 ---------- */
   function newGame() {
@@ -226,6 +226,8 @@ G.App = (function () {
   /* ---------- 每帧绘制 ---------- */
   function draw() {
     frame++;
+    ctx.setTransform(G.Render.scale, 0, 0, G.Render.scale, 0, 0);
+    ctx.imageSmoothingEnabled = false;
     G.UI.clearHot();
     switch (state) {
       case 'title':
@@ -291,13 +293,22 @@ G.App = (function () {
     G.Input.pressed.confirm = true;
   });
 
-  /* ---------- 缩放（大屏整数倍保像素完美；手机小屏非整数铺满） ---------- */
+  /* ---------- 缩放（像素完美：后备存储=设备像素整数倍，CSS 与设备像素 1:1，全程最近邻零插值） ---------- */
   function resize() {
-    const w = window.innerWidth, h = window.innerHeight;
-    let s = Math.min(w / G.VW, h / G.VH);
-    if (s >= 2) s = Math.floor(s);
-    canvas.style.width = Math.round(G.VW * s) + 'px';
-    canvas.style.height = Math.round(G.VH * s) + 'px';
+    const dpr = window.devicePixelRatio || 1;
+    const availW = window.innerWidth, availH = window.innerHeight;
+    const sDev = Math.min(availW * dpr / G.VW, availH * dpr / G.VH);
+    let k = Math.max(1, Math.floor(sDev));
+    /* 手机小屏：整数倍浪费太多视野时按 ¼ 步进铺满（轻微不均匀换可用性） */
+    const isTouch = ('ontouchstart' in window) || (navigator.maxTouchPoints > 0);
+    if (sDev >= 1 && 1 - k / sDev > 0.2 && isTouch) {
+      k = Math.max(1, Math.floor(sDev * 4) / 4);
+    }
+    canvas.width = Math.round(G.VW * k);
+    canvas.height = Math.round(G.VH * k);
+    canvas.style.width = (canvas.width / dpr) + 'px';
+    canvas.style.height = (canvas.height / dpr) + 'px';
+    G.Render.setScale(k);
   }
   window.addEventListener('resize', resize);
   if (window.visualViewport) window.visualViewport.addEventListener('resize', resize);

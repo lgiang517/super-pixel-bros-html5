@@ -15,7 +15,6 @@ html, body {
 }
 canvas#game {
   image-rendering: pixelated;
-  image-rendering: crisp-edges;
   background: #000;
 }
 

@@ -66,6 +66,12 @@ G.THEMES = {
     hill:'#101a3a', hill2:'#182652', cloud:'#233466', accent:'#7cf2ff',
     dark:true
   },
+  snow: {
+    sky1:'#7c9fd8', sky2:'#cfe0f5', ground:'#5a6b8c', groundTop:'#eef4fb',
+    groundTop2:'#ffffff', brick:'#8ca2c8', stone:'#a8b4cc', dirt:'#42527a',
+    hill:'#d8e6f5', hill2:'#ffffff', cloud:'#ffffff', accent:'#7cf2ff',
+    dark:false
+  },
   castle: {
     sky1:'#1a1220', sky2:'#3a1c28', ground:'#5c5c68', groundTop:'#787888',
     groundTop2:'#9494a4', brick:'#7c4038', stone:'#6a6a76', dirt:'#3c3c48',
@@ -80,8 +86,10 @@ G.LEVEL_LIST = [
   { id:'1-2', theme:'overworld',  name:'草原山丘' },
   { id:'2-1', theme:'underground',name:'地下洞穴' },
   { id:'2-2', theme:'underground',name:'地下深井' },
-  { id:'3-1', theme:'castle',     name:'城堡外围' },
-  { id:'3-2', theme:'castle',     name:'魔王城堡' }
+  { id:'3-1', theme:'snow',       name:'雪花雪原' },
+  { id:'3-2', theme:'snow',       name:'冰川峭壁' },
+  { id:'4-1', theme:'castle',     name:'城堡外围' },
+  { id:'4-2', theme:'castle',     name:'魔王城堡' }
 ];
 
 G.clamp = function (v, a, b) { return v < a ? a : (v > b ? b : v); };

@@ -212,7 +212,7 @@ G.UI = (function () {
     ptextC(ctx, 'SELECT WORLD', G.VW / 2, 14, '#ffd800', 2, 'rgba(0,0,0,0.6)');
     textC(ctx, '选择关卡', G.VW / 2, 36, 12, '#ffffff');
     const cards = G.LEVEL_LIST;
-    const cw = 140, chh = 74, gx = 16, gy = 62, gapX = 14, gapY = 14;
+    const cw = 140, chh = 62, gx = 16, gy = 56, gapX = 14, gapY = 11;
     selectRects = [];
     for (let i = 0; i < cards.length; i++) {
       const col = i % 3, row = Math.floor(i / 3);
@@ -228,26 +228,25 @@ G.UI = (function () {
       ctx.lineWidth = isSel ? 2 : 1;
       ctx.strokeRect(x + 1, y + 1, cw - 2, chh - 2);
       if (unlocked) {
-        text(ctx, 'WORLD ' + cards[i].id, x + 10, y + 8, 12, '#ffffff');
-        text(ctx, cards[i].name, x + 10, y + 26, 12, '#aef7ff');
+        text(ctx, 'WORLD ' + cards[i].id, x + 10, y + 6, 12, '#ffffff');
+        text(ctx, cards[i].name, x + 10, y + 22, 12, '#aef7ff');
         if (best) {
-          G.Sprites.drawText(ctx, 'HI ' + pad(best.score, 6), x + 10, y + 50, '#ffd800', 1);
-          text(ctx, '金币 ' + (best.coins || 0), x + 10, y + 58, 10, '#9f9');
+          G.Sprites.drawText(ctx, 'HI ' + pad(best.score, 6), x + 10, y + 42, '#ffd800', 1);
+          text(ctx, '金币 ' + (best.coins || 0), x + 72, y + 42, 10, '#9f9');
         } else {
-          text(ctx, '未挑战', x + 10, y + 52, 11, '#999');
+          text(ctx, '未挑战', x + 10, y + 42, 11, '#999');
         }
       } else {
-        text(ctx, 'WORLD ' + cards[i].id, x + 10, y + 8, 12, '#666');
-        ctx.font = '22px ' + CN_FONT;
-        text(ctx, '🔒', x + 56, y + 26, 20, '#666', 'left', false);
-        text(ctx, '通关解锁', x + 40, y + 52, 11, '#666');
+        text(ctx, 'WORLD ' + cards[i].id, x + 10, y + 6, 12, '#666');
+        text(ctx, '🔒', x + 56, y + 18, 18, '#666', 'left', false);
+        text(ctx, '通关解锁', x + 44, y + 42, 11, '#666');
       }
       if (isSel) {
         const blink = Math.floor(Date.now() / 250) % 2 === 0;
-        if (blink) G.Sprites.drawText(ctx, '>', x - 12, y + 30, '#ffd800', 1);
+        if (blink) G.Sprites.drawText(ctx, '>', x - 12, y + 26, '#ffd800', 1);
       }
     }
-    textC(ctx, '方向键 选择 · Z/回车 进入 · Esc 返回', G.VW / 2, G.VH - 20, 10, 'rgba(255,255,255,0.8)');
+    textC(ctx, '方向键 选择 · Z/回车 进入 · Esc 返回', G.VW / 2, G.VH - 14, 10, 'rgba(255,255,255,0.8)');
   }
 
   /* ---------- 关卡过场 ---------- */
